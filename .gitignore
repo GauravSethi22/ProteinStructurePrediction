@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+sidechainnet_data/
+models/
+plots/
+TrainingLoss.png
+ValidationLoss.png
+*.pdb
+.idea/
+.vs/
+*.egg-info/
+dist/
+build/

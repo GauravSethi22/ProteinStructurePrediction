@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protein Structure Prediction</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c2430;
+      --muted: #5c6b7a;
+      --line: #d7dee6;
+      --paper: #f6f8fb;
+      --card: #ffffff;
+      --accent: #0f6e6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+    }
+    header {
+      background: #10242b;
+      color: #f4f7f8;
+      padding: 3.5rem 1.5rem 2.5rem;
+    }
+    header, main { max-width: 980px; margin: 0 auto; }
+    header { max-width: none; }
+    header .wrap, main { max-width: 980px; margin: 0 auto; }
+    main { padding: 2rem 1.5rem 4rem; }
+    h1 { font-size: 2.3rem; line-height: 1.15; margin: 0 0 0.75rem; }
+    h2 { margin: 2rem 0 0.6rem; font-size: 1.35rem; }
+    p { margin: 0.4rem 0 0.8rem; }
+    .lede { max-width: 42rem; color: #d5e2e4; font-size: 1.08rem; }
+    a { color: var(--accent); }
+    header a { color: #9be7e1; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+    article img, .intro {
+      width: 100%;
+      background: white;
+      border-radius: 8px;
+    }
+    article h3 { margin: 0.7rem 0 0.2rem; font-size: 1rem; }
+    article p, .note { color: var(--muted); font-size: 0.92rem; }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #e8eef3;
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+    pre {
+      background: #10242b;
+      color: #e7f2f1;
+      padding: 1rem;
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Attention-based protein structure prediction</h1>
+      <p class="lede">
+        A sequence-to-angle network that predicts backbone and side-chain angles,
+        then rebuilds a 3D protein. Trained with SidechainNet. The comparison below
+        puts the model prediction next to the experimental structure.
+      </p>
+      <p><a href="https://github.com/victor369basu/ProteinStructurePrediction">Based on the original MIT implementation</a></p>
+    </div>
+  </header>
+  <main>
+    <h2>How a prediction is made</h2>
+    <img class="intro" src="assets/intro.gif" alt="Model architecture: sequence features pass through attention and produce angles">
+    <p class="note">Sequence features enter an attention block. The network predicts sine and cosine for 12 angles per residue. Those angles are converted into atomic coordinates.</p>
+
+    <h2>Predicted structure compared with experiment</h2>
+    <p>In each clip, the model’s structure is shown with the experimentally determined structure.</p>
+    <div class="grid">
+      <article>
+        <img src="assets/1.gif" alt="Predicted and experimental protein structure, example 1">
+        <h3>Example 1</h3>
+        <p>Prediction on top, experimental structure below.</p>
+      </article>
+      <article>
+        <img src="assets/2.gif" alt="Predicted and experimental protein structure, example 2">
+        <h3>Example 2</h3>
+        <p>The fold is recovered from predicted angles, not from coordinates the model saw as a target.</p>
+      </article>
+      <article>
+        <img src="assets/3.gif" alt="Predicted and experimental protein structure, example 3">
+        <h3>Example 3</h3>
+        <p>Side-chain angles are included, so the structure is all-atom rather than backbone only.</p>
+      </article>
+    </div>
+
+    <h2>Run it</h2>
+    <pre>python -m pip install -r requirements.txt
+python main.py --train true --mode pssms --epoch 1 --casp_version debug</pre>
+    <p>Training weights land in <code>models/model_weights.pth</code>. A browser comparison is written to <code>plots/0_compare.html</code> when you run inference.</p>
+  </main>
+</body>
+</html>
